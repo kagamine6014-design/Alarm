@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoLux - Premium Clock & Alarm</title>
+    <!-- Google Fonts: Montserrat & Inter for beautiful premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-background-glow"></div>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <h2>ChronoLux</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="clock-tab">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 10"></polyline>
+                    </svg>
+                    <span>현재 시계</span>
+                </button>
+                <button class="nav-item" data-tab="alarm-tab">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span>알람 설정</span>
+                </button>
+                <button class="nav-item" data-tab="timer-tab">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    <span>타이머</span>
+                </button>
+                <button class="nav-item" data-tab="stopwatch-tab">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 8 14"></polyline>
+                    </svg>
+                    <span>스톱워치</span>
+                </button>
+            </nav>
+
+            <div class="footer-info">
+                <p>Designed for Excellence</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- 1. Clock Tab -->
+            <section id="clock-tab" class="tab-content active">
+                <div class="hero-clock-card">
+                    <div class="clock-glass">
+                        <div id="digital-clock" class="digital-display">00:00:00</div>
+                        <div id="digital-period" class="period-display">AM</div>
+                    </div>
+                    <div id="date-display" class="date-display">2026년 5월 29일 금요일</div>
+                </div>
+            </section>
+
+            <!-- 2. Alarm Tab -->
+            <section id="alarm-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>알람 목록</h2>
+                    <button id="btn-add-alarm" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        알람 추가
+                    </button>
+                </div>
+                
+                <div id="alarm-list" class="alarm-list-grid">
+                    <!-- Dynamic Alarms will be injected here -->
+                    <div class="no-alarms">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <p>설정된 알람이 없습니다. 새로운 알람을 추가해보세요!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Timer Tab -->
+            <section id="timer-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>타이머</h2>
+                </div>
+                <div class="timer-container glass-card">
+                    <div class="timer-display-wrap">
+                        <div id="timer-display" class="timer-display">00:00:00</div>
+                        <svg class="progress-ring" width="220" height="220">
+                            <circle class="progress-ring__circle" stroke="var(--primary-glow)" stroke-width="6" fill="transparent" r="98" cx="110" cy="110"/>
+                        </svg>
+                    </div>
+                    <div class="timer-inputs" id="timer-setup">
+                        <div class="input-group">
+                            <input type="number" id="timer-hours" min="0" max="23" placeholder="00">
+                            <label>시간</label>
+                        </div>
+                        <span>:</span>
+                        <div class="input-group">
+                            <input type="number" id="timer-minutes" min="0" max="59" placeholder="00">
+                            <label>분</label>
+                        </div>
+                        <span>:</span>
+                        <div class="input-group">
+                            <input type="number" id="timer-seconds" min="0" max="59" placeholder="00">
+                            <label>초</label>
+                        </div>
+                    </div>
+                    <div class="control-buttons">
+                        <button id="btn-timer-start" class="btn-primary">시작</button>
+                        <button id="btn-timer-pause" class="btn-secondary" disabled>일시정지</button>
+                        <button id="btn-timer-reset" class="btn-danger" disabled>초기화</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Stopwatch Tab -->
+            <section id="stopwatch-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>스톱워치</h2>
+                </div>
+                <div class="stopwatch-container glass-card">
+                    <div class="stopwatch-display" id="stopwatch-display">00:00.00</div>
+                    
+                    <div class="control-buttons">
+                        <button id="btn-sw-start" class="btn-primary">시작</button>
+                        <button id="btn-sw-lap" class="btn-secondary" disabled>랩타임</button>
+                        <button id="btn-sw-reset" class="btn-danger" disabled>초기화</button>
+                    </div>
+
+                    <div class="lap-list-container">
+                        <ul id="lap-list" class="lap-list">
+                            <!-- Lap times injected here -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Alarm Create/Edit Modal -->
+    <div id="alarm-modal" class="modal-overlay">
+        <div class="modal-content glass-card animate-zoom">
+            <div class="modal-header">
+                <h3 id="modal-title">새 알람 추가</h3>
+                <button id="btn-close-modal" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="alarm-time">시간 설정</label>
+                    <input type="time" id="alarm-time" required>
+                </div>
+                <div class="form-group">
+                    <label for="alarm-label">알람 이름</label>
+                    <input type="text" id="alarm-label" placeholder="예: 기상 알람, 운동 시간" value="알람">
+                </div>
+                <div class="form-group">
+                    <label>반복 요일</label>
+                    <div class="weekday-selector">
+                        <button type="button" class="day-btn" data-day="0">일</button>
+                        <button type="button" class="day-btn" data-day="1">월</button>
+                        <button type="button" class="day-btn" data-day="2">화</button>
+                        <button type="button" class="day-btn" data-day="3">수</button>
+                        <button type="button" class="day-btn" data-day="4">목</button>
+                        <button type="button" class="day-btn" data-day="5">금</button>
+                        <button type="button" class="day-btn" data-day="6">토</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="alarm-sound">벨소리 타입</label>
+                    <select id="alarm-sound">
+                        <option value="classic">클래식 전자음 (Chime)</option>
+                        <option value="pulse">모던 펄스 (Pulse)</option>
+                        <option value="echo">에코 비트 (Echo)</option>
+                        <option value="alert">강력 경보 (Alert)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-cancel-alarm" class="btn-secondary">취소</button>
+                <button id="btn-save-alarm" class="btn-primary">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alarm Trigger Overlay -->
+    <div id="alarm-trigger-overlay" class="trigger-overlay">
+        <div class="trigger-content glass-card ripple-animation">
+            <div class="trigger-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shake-animation">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+            </div>
+            <h1 class="trigger-time" id="trigger-current-time">07:00 AM</h1>
+            <h2 class="trigger-label" id="trigger-alarm-label">기상 시간!</h2>
+            <div class="trigger-actions">
+                <button id="btn-alarm-snooze" class="btn-snooze">Snooze (5분 뒤 다시)</button>
+                <button id="btn-alarm-dismiss" class="btn-dismiss">끄기 (Dismiss)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
